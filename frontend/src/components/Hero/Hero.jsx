@@ -11,7 +11,7 @@ function Hero() {
 
           <h1>Pabasara Ranasinghe</h1>
 
-          <h2>Computer Science with Applied AI Undergraduate</h2>
+          <h2>Software Engineering Undergraduate</h2>
 
           <p className="hero-description">
             I enjoy building modern, user-friendly and meaningful digital
