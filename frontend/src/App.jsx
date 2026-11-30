@@ -9,6 +9,7 @@ import Achievements from './components/Achievements/Achievements'
 import Education from './components/Education/Education'
 import Contact from './components/Contact/Contact'
 import Footer from "./components/Footer/Footer";
+import CustomCursor from "./components/CustomCursor";
 
 function App() {
   return (
@@ -33,6 +34,8 @@ function App() {
       </main>
 
       <Footer />
+
+      <CustomCursor />
 
     </>
   )
