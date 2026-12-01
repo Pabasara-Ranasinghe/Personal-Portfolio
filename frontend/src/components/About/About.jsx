@@ -25,22 +25,15 @@ function About() {
 
           <div className="about-text">
             <p>
-              I'm Pabasara Ranasinghe, a second year Software Engineering student
-              who enjoys turning ideas into practical and engaging
-              digital experiences.
+              I'm Pabasara Ranasinghe, a third year Computer Science student who enjoys turning ideas into practical and engaging digital experiences.
             </p>
 
             <p>
-              I'm interested in software development, UI/UX design,
-              and creating applications that are both functional and
-              enjoyable to use. I love combining technical knowledge
-              with creativity when working on projects.
+              I'm interested in software development, Artificial Intelligence, UI/UX design, and creating applications that are both functional and enjoyable to use. I love combining technical knowledge with creativity when working on projects.
             </p>
 
             <p>
-              I'm continuously learning new technologies, improving
-              my problem-solving skills, and challenging myself through
-              projects that help me grow as a developer.
+              I'm continuously learning new technologies, improving my problem-solving skills, and challenging myself through projects that help me grow as a developer.
             </p>
           </div>
 
