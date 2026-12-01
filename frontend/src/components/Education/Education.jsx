@@ -161,6 +161,53 @@ function Education() {
 
           </div>
 
+
+          {/* Bachelor's Degree */}
+
+          <div className="education-item">
+
+            <div className="education-date">
+              <span>10/2026</span>
+              <span>10/2028</span>
+            </div>
+
+            <div className="education-line">
+              <span className="education-dot"></span>
+            </div>
+
+            <div className="education-card">
+
+              <div className="education-card-top">
+                <span className="education-number">04</span>
+
+                <span className="education-status">
+                  Ongoing
+                </span>
+              </div>
+
+              <h3>
+                BSc (Hons) Computer Science with Applied Artificial Intelligence
+              </h3>
+
+              <h4>
+                NIBM (Affliated with Coventry University UK)
+              </h4>
+
+              <p className="education-location">
+                Colombo, Sri Lanka
+              </p>
+
+              <p className="education-description">
+                Currently pursuing a Bachelor's degree in Computer Science
+                with Applied Artificial Intelligence, developing knowledge
+                in advanced computing, software development, artificial
+                intelligence, and intelligent application design.
+              </p>
+
+            </div>
+
+          </div>
+
         </div>
 
       </div>
