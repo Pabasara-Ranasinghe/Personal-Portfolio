@@ -300,33 +300,6 @@
   transform: translate(2px, -2px);
 }
 
-/* =========================
-   RESEARCH PROJECT
-========================= */
-
-.project-research {
-  border-color: var(--accent-light);
-}
-
-.project-research::before {
-  content: '';
-
-  position: absolute;
-
-  width: 120px;
-  height: 120px;
-
-  right: -50px;
-  top: -50px;
-
-  border-radius: 50%;
-
-  background-color: var(--accent);
-
-  opacity: 0.08;
-
-  pointer-events: none;
-}
 
 /* =========================
    TABLET
@@ -393,36 +366,35 @@
   }
 }
 
+
 /* =========================
    SCROLL REVEAL
 ========================= */
 
 .scroll-reveal {
   opacity: 0;
-
-  transform: translateY(50px);
+  transform: translateY(35px);
 
   transition:
-    opacity 0.9s ease,
-    transform 0.9s ease;
+    opacity 0.8s ease,
+    transform 0.8s ease;
 }
 
 .scroll-reveal.is-visible {
   opacity: 1;
-
   transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Fallback for reduced motion */
 
+@media (prefers-reduced-motion: reduce) {
   .scroll-reveal {
     opacity: 1;
-
     transform: none;
-
     transition: none;
   }
 }
+
 
 /* =========================
    PROJECT CARD STAGGER
