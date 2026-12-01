@@ -1,18 +1,21 @@
-import { useState } from 'react'
+
+import { useState, useEffect } from 'react'
 import './ThemeToggle.css'
 
 function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false)
+  const [isDark, setIsDark] = useState(
+    document.documentElement.getAttribute('data-theme') === 'dark'
+  )
 
-  const toggleTheme = () => {
-    const newTheme = !isDark
-
-    setIsDark(newTheme)
-
+  useEffect(() => {
     document.documentElement.setAttribute(
       'data-theme',
-      newTheme ? 'dark' : 'light'
+      isDark ? 'dark' : 'light'
     )
+  }, [isDark])
+
+  const toggleTheme = () => {
+    setIsDark((prev) => !prev)
   }
 
   return (
