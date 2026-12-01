@@ -80,7 +80,7 @@ function Projects() {
             <div className="project-footer">
 
               <span className="project-status">
-                Completed
+                Group Project  |  Completed
               </span>
 
               <a
@@ -147,7 +147,7 @@ function Projects() {
             <div className="project-footer">
 
               <span className="project-status">
-                Completed
+                Group Project  |  Completed
               </span>
 
               <a
@@ -209,15 +209,21 @@ function Projects() {
 
             <div className="project-footer">
 
-              <span className="project-status project-status-research">
-                Research in Progress
-              </span>
+              <div className="project-status-container">
+                <span className="project-status">
+                  Group Project 
+                </span>
+
+                <span className="project-status project-status-research">
+                  &nbsp;&nbsp;|  Research in Progress
+                </span>
+              </div>
 
               <a
                 href="#"
                 className="project-link"
               >
-                Explore
+                View Project
                 <span>↗</span>
               </a>
 
@@ -265,7 +271,7 @@ function Projects() {
             <div className="project-footer">
 
               <span className="project-status">
-                In Development
+                Individual Project  |  Completed
               </span>
 
               <a
@@ -279,6 +285,221 @@ function Projects() {
             </div>
 
           </article>
+
+
+
+
+        {/* =========================
+            PROJECT 05
+        ========================= */}
+
+        <article className="project-card">
+
+          <div className="project-top">
+            <span className="project-number">05</span>
+
+            <span className="project-type">
+              Android • Mobile Application
+            </span>
+          </div>
+
+          <div className="project-content">
+
+            <h3>TechFix</h3>
+
+            <p>
+              An Android application developed to simplify computer
+              and mobile repair services by connecting customers
+              with repair service providers through a mobile platform.
+            </p>
+
+            <p>
+              Implemented customer and management interfaces with
+              Firebase Authentication, repair service browsing,
+              laptop and mobile repair selections, appointment
+              booking, and My Bookings functionality.
+            </p>
+
+            <p>
+              Developed additional management features for handling
+              branch locations through Google Maps, appointments,
+              technicians, spare parts, repair prices, and payments.
+            </p>
+
+            <div className="project-tech">
+              <span>Kotlin</span>
+              <span>XML</span>
+              <span>Android Studio</span>
+              <span>Firebase</span>
+              <span>Firebase Authentication</span>
+              <span>Google Maps</span>
+            </div>
+
+          </div>
+
+          <div className="project-footer">
+
+            <span className="project-status">
+              Group Project  |  Completed
+            </span>
+
+            <a
+              href="#"
+              className="project-link"
+            >
+              View Project
+              <span>↗</span>
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+
+        {/* =========================
+            PROJECT 06
+        ========================= */}
+
+        <article className="project-card">
+
+          <div className="project-top">
+            <span className="project-number">06</span>
+
+            <span className="project-type">
+              AI • Plant Knowledge
+            </span>
+          </div>
+
+          <div className="project-content">
+
+            <h3>Cactora</h3>
+
+            <p>
+              A cactus knowledge application designed to help
+              enthusiasts explore different cactus species,
+              discover useful information, and learn more about
+              cactus cultivation and care.
+            </p>
+
+            <p>
+              Developed a structured cactus collection featuring
+              information about different genera and species,
+              including cactus varieties and hybrid collections.
+            </p>
+
+            <p>
+              Integrated an AI-powered cactus assistant that helps
+              users explore cactus species, understand care
+              requirements, learn about growing conditions, and
+              get guidance on common cactus-related problems.
+            </p>
+
+            <div className="project-tech">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>Spring Data JPA</span>
+              <span>MySQL</span>
+              <span>Gemini AI</span>
+              <span>REST API</span>
+            </div>
+
+          </div>
+
+          <div className="project-footer">
+
+            <span className="project-status">
+              Individual Project  |  Completed
+            </span>
+
+            <a
+              href="#"
+              className="project-link"
+            >
+              View Project
+              <span>↗</span>
+            </a>
+
+          </div>
+
+        </article>
+
+
+
+
+        {/* =========================
+            PROJECT 07
+        ========================= */}
+
+        <article className="project-card">
+
+          <div className="project-top">
+            <span className="project-number">07</span>
+
+            <span className="project-type">
+              Web Application • Education
+            </span>
+          </div>
+
+          <div className="project-content">
+
+            <h3>Gradexa</h3>
+
+            <p>
+              A web-based student marks management system designed
+              to simplify academic result management and streamline
+              communication between administrators, teachers, and
+              students.
+            </p>
+
+            <p>
+              Implemented role-based authentication and dashboards
+              with functionalities for managing students, teachers,
+              academic years, classes, subjects, and term-based
+              examination marks.
+            </p>
+
+            <p>
+              Developed automated term result calculations,
+              student performance management, class rankings,
+              and PDF marksheet generation to support efficient
+              academic result processing.
+            </p>
+
+            <div className="project-tech">
+              <span>React</span>
+              <span>Vite</span>
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>Spring Security</span>
+              <span>JWT</span>
+              <span>Spring Data JPA</span>
+              <span>MySQL</span>
+            </div>
+
+          </div>
+
+          <div className="project-footer">
+
+            <span className="project-status">
+              Group Project  |  In development
+            </span>
+
+            <a
+              href="#"
+              className="project-link"
+            >
+              View Project
+              <span>↗</span>
+            </a>
+
+          </div>
+
+        </article>
+
+
+
 
         </div>
 
