@@ -345,3 +345,58 @@
     animation: none;
   }
 }
+
+
+/* =========================
+   ACHIEVEMENT FOOTER
+========================= */
+
+.achievement-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 25px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--accent-light);
+}
+
+/* =========================
+   CERTIFICATE LINK
+========================= */
+
+.achievement-certificate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--accent);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    gap 0.3s ease;
+}
+
+.achievement-certificate:hover {
+  color: var(--text-primary);
+  gap: 10px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .achievement-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
