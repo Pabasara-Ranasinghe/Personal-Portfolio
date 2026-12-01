@@ -1,5 +1,7 @@
 import './Hero.css'
 import profileImage from '../../assets/images/profile.jpeg'
+import profileLight from '../../assets/images/profile-light.jpeg'
+import profileDark from '../../assets/images/profile-dark.jpeg'
 
 function Hero() {
   return (
@@ -11,7 +13,7 @@ function Hero() {
 
           <h1>Pabasara Ranasinghe</h1>
 
-          <h2>Software Engineering Undergraduate</h2>
+          <h2>Computer Science with Applied AI Undergraduate</h2>
 
           <p className="hero-description">
             I enjoy building modern, user-friendly and meaningful digital
@@ -33,15 +35,23 @@ function Hero() {
           <div className="hero-card">
 
             <div className="hero-card-circle">
-              <img
-                src={profileImage}
-                alt="Pabasara Ranasinghe"
-                className="profile-image"
-              />
+              <div className="hero-image">
+                <img
+                  src={profileLight}
+                  alt="Pabasara Ranasinghe"
+                  className="profile-light"
+                />
+
+                <img
+                  src={profileDark}
+                  alt="Pabasara Ranasinghe"
+                  className="profile-dark"
+                />
+              </div>
             </div>
 
             <div className="hero-card-content">
-              <span>SOFTWARE ENGINEERING</span>
+              <span>COMPUTER SCIENCE WITH APPLIED AI</span>
               <strong>UNDERGRADUATE</strong>
             </div>
 
