@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from 'react'
 
 function useScrollReveal() {
@@ -8,17 +9,25 @@ function useScrollReveal() {
 
     if (!element) return
 
+    // Show the section immediately if IntersectionObserver
+    // is not supported by the browser.
+    if (!('IntersectionObserver' in window)) {
+      element.classList.add('is-visible')
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           element.classList.add('is-visible')
-        } else {
-          element.classList.remove('is-visible')
+
+          // Reveal only once.
+          observer.unobserve(element)
         }
       },
       {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -30px 0px',
       }
     )
 
