@@ -172,10 +172,21 @@
 }
 
 /* =========================
-   PROFILE IMAGE
+   HERO IMAGE
 ========================= */
 
-.profile-image {
+.hero-image {
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image img {
   width: 94%;
   height: 94%;
 
@@ -189,6 +200,32 @@
 
   z-index: 2;
 }
+
+
+/* =========================
+   THEME-BASED PROFILE IMAGES
+========================= */
+
+/* Light theme */ 
+
+[data-theme='light'] .profile-dark {
+  display: none;
+}
+
+[data-theme='light'] .profile-light {
+  display: block;
+}
+
+/* Dark theme */
+
+[data-theme='dark'] .profile-light {
+  display: none;
+}
+
+[data-theme='dark'] .profile-dark {
+  display: block;
+}
+
 
 /* =========================
    OUTER DECORATIVE RING
@@ -498,3 +535,24 @@
     animation: none;
   }
 }
+
+
+
+/* Light theme profile */
+.profile-light {
+  display: block;
+}
+
+.profile-dark {
+  display: none;
+}
+
+/* Dark theme profile */
+[data-theme='dark'] .profile-light {
+  display: none;
+}
+
+[data-theme='dark'] .profile-dark {
+  display: block;
+}
+
