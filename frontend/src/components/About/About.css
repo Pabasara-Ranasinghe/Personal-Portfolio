@@ -16,8 +16,7 @@
 
 .about-container {
   width: 100%;
-  max-width: 1200px;
-
+  max-width: 1280px;
   margin: 0 auto;
 }
 
@@ -197,7 +196,7 @@
 @media (max-width: 900px) {
 
   .about {
-    padding: 100px 30px;
+    padding: 100px 24px;
   }
 
   .about-heading {
