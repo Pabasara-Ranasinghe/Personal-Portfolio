@@ -84,7 +84,9 @@ function Projects() {
               </span>
 
               <a
-                href="#"
+                href="https://github.com/Pabasara-Ranasinghe/Emergency-Blood-Network"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="project-link"
               >
                 View Project
@@ -96,8 +98,9 @@ function Projects() {
           </article>
 
 
+          
           {/* =========================
-              PROJECT 02
+              PROJECT 02 - TOURISM APPLICATION
           ========================= */}
 
           <article className="project-card">
@@ -106,40 +109,49 @@ function Projects() {
               <span className="project-number">02</span>
 
               <span className="project-type">
-                Android • Algorithms
+                Full Stack • Microservices
               </span>
             </div>
 
             <div className="project-content">
 
-              <h3>Emergency Blood Matching Tool</h3>
+              <h3>Tourism Application</h3>
 
               <p>
-                An Android application developed as the second phase
-                of an Emergency Blood Matching Tool, transforming a
-                Java console application into a mobile solution.
+                A microservices-based tourism booking platform
+                designed to simplify travel planning through
+                destination discovery and travel package management.
               </p>
 
               <p>
-                Implemented role-based access for hospitals, blood
-                donors, blood banks, and administrators, together with
-                modules for emergency requests, donor availability,
-                blood bank inventory, and notification workflows.
+                Developed a React frontend integrated with
+                Spring Boot microservices for authentication,
+                booking management, destination management,
+                and travel package management. Implemented
+                centralized API routing using Spring Cloud Gateway
+                and JWT-based authentication.
               </p>
 
               <p>
-                Applied Graph data structures and Dijkstra's Shortest
-                Path Algorithm to identify the nearest compatible blood
-                donor and reduce emergency response time.
+                Integrated MySQL databases with Spring Data JPA
+                and Flyway database migrations. Used Docker
+                and Docker Compose to containerize and run
+                the application services together.
               </p>
 
               <div className="project-tech">
-                <span>Java</span>
-                <span>Android Studio</span>
-                <span>Data Structures</span>
-                <span>Algorithms</span>
-                <span>Graph</span>
-                <span>Dijkstra</span>
+                <span>React</span>
+                <span>JavaScript</span>
+                <span>Java 17</span>
+                <span>Spring Boot</span>
+                <span>Spring Cloud Gateway</span>
+                <span>Spring Data JPA</span>
+                <span>MySQL</span>
+                <span>Flyway</span>
+                <span>REST APIs</span>
+                <span>JWT</span>
+                <span>Docker</span>
+                <span>Docker Compose</span>
               </div>
 
             </div>
@@ -147,11 +159,13 @@ function Projects() {
             <div className="project-footer">
 
               <span className="project-status">
-                Group Project  |  Completed
+                Group Project | Completed
               </span>
 
               <a
-                href="#"
+                href="https://github.com/Pabasara-Ranasinghe/Tourism-Application"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="project-link"
               >
                 View Project
@@ -161,6 +175,7 @@ function Projects() {
             </div>
 
           </article>
+
 
 
           {/* =========================
@@ -220,7 +235,9 @@ function Projects() {
               </div>
 
               <a
-                href="#"
+                href="https://github.com/Pabasara-Ranasinghe/MilkGuard-Ecosystem.git"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="project-link"
               >
                 View Project
@@ -275,7 +292,9 @@ function Projects() {
               </span>
 
               <a
-                href="#"
+                href="https://github.com/Pabasara-Ranasinghe/Medora.git"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="project-link"
               >
                 View Project
@@ -344,7 +363,9 @@ function Projects() {
             </span>
 
             <a
-              href="#"
+              href="https://github.com/Pabasara-Ranasinghe/TechFix.git"
+              target="_blank"
+              rel="noopener noreferrer"
               className="project-link"
             >
               View Project
@@ -414,7 +435,9 @@ function Projects() {
             </span>
 
             <a
-              href="#"
+              href="https://github.com/Pabasara-Ranasinghe/Cactora.git"
+              target="_blank"
+              rel="noopener noreferrer"
               className="project-link"
             >
               View Project
@@ -483,11 +506,13 @@ function Projects() {
           <div className="project-footer">
 
             <span className="project-status">
-              Group Project  |  In development
+              Individual Project  |  In development
             </span>
 
             <a
-              href="#"
+              href="https://github.com/Pabasara-Ranasinghe/Gradexa.git"
+              target="_blank"
+              rel="noopener noreferrer"
               className="project-link"
             >
               View Project
