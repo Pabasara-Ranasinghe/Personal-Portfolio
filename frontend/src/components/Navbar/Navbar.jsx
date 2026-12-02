@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import './Navbar.css'
 import ThemeToggle from '../ThemeToggle/ThemeToggle'
@@ -28,6 +29,8 @@ function Navbar() {
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#certificates">Certificates</a>
           <a href="#education">Education</a>
         </div>
 
@@ -82,6 +85,14 @@ function Navbar() {
 
         <a href="#projects" onClick={closeMenu}>
           Projects
+        </a>
+
+        <a href="#achievements" onClick={closeMenu}>
+          Achievements
+        </a>
+
+        <a href="#certificates" onClick={closeMenu}>
+          Certificates
         </a>
 
         <a href="#education" onClick={closeMenu}>
