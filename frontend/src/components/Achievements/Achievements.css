@@ -5,9 +5,10 @@
 .achievements {
   padding: 120px 40px;
 
-  background-color: var(--background);
+  background-color: var(--surface);
 
   transition: background-color 0.3s ease;
+
 }
 
 /* =========================
@@ -96,7 +97,7 @@
 
   padding: 32px;
 
-  background-color: var(--surface);
+  background-color: var(--background);
 
   border: 1px solid transparent;
 
