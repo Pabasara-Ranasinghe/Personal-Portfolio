@@ -1,5 +1,4 @@
 import './Hero.css'
-import profileImage from '../../assets/images/profile.jpeg'
 import profileLight from '../../assets/images/profile-light.jpeg'
 import profileDark from '../../assets/images/profile-dark.jpeg'
 
@@ -25,9 +24,15 @@ function Hero() {
               View My Projects
             </a>
 
-            <a href="#contact" className="btn btn-secondary">
-              Contact Me
+            <a
+              href="/Pabasara-Ranasinghe-CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+            >
+              View CV 
             </a>
+
           </div>
         </div>
 
