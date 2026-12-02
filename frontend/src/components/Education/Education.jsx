@@ -89,7 +89,7 @@ function Education() {
                 <span className="education-number">02</span>
 
                 <span className="education-gpa">
-                  GPA 3.9
+                  GPA 3.86
                 </span>
               </div>
 
