@@ -139,6 +139,23 @@ npm run dev
 
 The application will be available at the local Vite development URL shown in your terminal.
 
+### Contact form email configuration
+
+The contact form sends requests to the Spring Boot API. Start the backend from `backend` with `.\mvnw spring-boot:run` (Windows) or `./mvnw spring-boot:run` (macOS/Linux). Configure these environment variables for the backend before starting it:
+
+* `MAIL_USERNAME`: the Gmail account used to send contact notifications.
+* `MAIL_PASSWORD`: a Google App Password for that account (never the normal account password).
+* `CONTACT_RECIPIENT`: destination mailbox; defaults to `rpabasara216@gmail.com`.
+* `CORS_ALLOWED_ORIGINS`: comma-separated exact frontend origins; defaults to localhost and the production Vercel URL documented above.
+
+To create an App Password, enable 2-Step Verification on the sending Google account, then open Google Account → Security → 2-Step Verification → App passwords. Create a password for this portfolio backend and put its 16 characters in `MAIL_PASSWORD` (spaces may be omitted). App Passwords may be unavailable for some managed or advanced-protection accounts.
+
+For local development, copy `backend/.env.example` into your local environment manager or export its variables in the shell; Spring Boot does not automatically load `.env` files. Copy `frontend/.env.example` to `frontend/.env.local`, set `VITE_API_BASE_URL=http://localhost:8082`, and restart Vite. Local `.env` files are ignored by Git.
+
+For deployment, add `MAIL_USERNAME`, `MAIL_PASSWORD`, and `CORS_ALLOWED_ORIGINS` in the backend hosting provider's environment-variable settings. Set `CORS_ALLOWED_ORIGINS` to the exact deployed frontend origin (including `https://`, without a path). In the Vercel project, set `VITE_API_BASE_URL` to the backend's public base URL (scheme and hostname, without `/api/contact`) and redeploy. The backend URL is intentionally not assumed by this project.
+
+To test end to end, start the backend with valid Gmail credentials, start the frontend, open the Contact section, submit valid name/email/message values, and confirm delivery to `CONTACT_RECIPIENT`; use Reply to verify the visitor address is set as Reply-To. Also try empty/invalid fields and a stopped backend to confirm validation and error feedback.
+
 ---
 
 ## 🚀 Deployment
