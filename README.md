@@ -141,20 +141,38 @@ The application will be available at the local Vite development URL shown in you
 
 ### Contact form email configuration
 
-The contact form sends requests to the Spring Boot API. Start the backend from `backend` with `.\mvnw spring-boot:run` (Windows) or `./mvnw spring-boot:run` (macOS/Linux). Configure these environment variables for the backend before starting it:
+The contact form sends `POST /api/contact` to the Spring Boot API. On Windows, start the backend from `backend` with `.\run-backend.bat`. That script loads `backend/.env`, checks that port 8082 is free, and starts Spring Boot. It does not stop an existing process. On macOS or Linux, export the same variables and run `./mvnw spring-boot:run`.
 
-* `MAIL_USERNAME`: the Gmail account used to send contact notifications.
-* `MAIL_PASSWORD`: a Google App Password for that account (never the normal account password).
-* `CONTACT_RECIPIENT`: destination mailbox; defaults to `rpabasara216@gmail.com`.
-* `CORS_ALLOWED_ORIGINS`: comma-separated exact frontend origins; defaults to localhost and the production Vercel URL documented above.
+Required backend environment variables:
 
-To create an App Password, enable 2-Step Verification on the sending Google account, then open Google Account → Security → 2-Step Verification → App passwords. Create a password for this portfolio backend and put its 16 characters in `MAIL_PASSWORD` (spaces may be omitted). App Passwords may be unavailable for some managed or advanced-protection accounts.
+* `MAIL_USERNAME`: the Gmail account that sends contact notifications. This must be the account that created the App Password.
+* `MAIL_PASSWORD`: a Google App Password for that account. It is 16 letters. Never use the normal Gmail password.
+* `CONTACT_RECIPIENT`: destination mailbox. Defaults to `rpabasara216@gmail.com`.
+* `CORS_ALLOWED_ORIGINS`: comma-separated exact frontend origins. Defaults to `http://localhost:5176` and `https://personal-portfolio-nine-murex-24.vercel.app`.
 
-For local development, copy `backend/.env.example` into your local environment manager or export its variables in the shell; Spring Boot does not automatically load `.env` files. Copy `frontend/.env.example` to `frontend/.env.local`, set `VITE_API_BASE_URL=http://localhost:8082`, and restart Vite. Local `.env` files are ignored by Git.
+Create an App Password only after 2-Step Verification is enabled: Google Account → Security → 2-Step Verification → App passwords. Paste the 16 letters into `MAIL_PASSWORD`. Spaces may be kept or removed. Do not commit `backend/.env`.
 
-For deployment, add `MAIL_USERNAME`, `MAIL_PASSWORD`, and `CORS_ALLOWED_ORIGINS` in the backend hosting provider's environment-variable settings. Set `CORS_ALLOWED_ORIGINS` to the exact deployed frontend origin (including `https://`, without a path). In the Vercel project, set `VITE_API_BASE_URL` to the backend's public base URL (scheme and hostname, without `/api/contact`) and redeploy. The backend URL is intentionally not assumed by this project.
+Copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_BASE_URL=http://localhost:8082` for local development. A production build does not fall back to localhost. Set `VITE_API_BASE_URL` in Vercel to the public backend origin, with no `/api/contact` suffix, and redeploy the frontend.
 
-To test end to end, start the backend with valid Gmail credentials, start the frontend, open the Contact section, submit valid name/email/message values, and confirm delivery to `CONTACT_RECIPIENT`; use Reply to verify the visitor address is set as Reply-To. Also try empty/invalid fields and a stopped backend to confirm validation and error feedback.
+The Vercel site cannot deliver mail by itself. Visitors of `https://personal-portfolio-nine-murex-24.vercel.app` reach only the static frontend. Deploy this Spring Boot service separately, then point the frontend at that public URL. Hosts such as Render or Railway can run the JAR:
+
+```bash
+./mvnw -DskipTests package
+java -jar target/portfolio-backend-0.0.1-SNAPSHOT.jar
+```
+
+`server.port` uses `PORT` when the host sets it, and otherwise uses 8082. Configure these variables in the host's environment settings, not in Git:
+
+```text
+MAIL_USERNAME
+MAIL_PASSWORD
+CONTACT_RECIPIENT
+CORS_ALLOWED_ORIGINS
+```
+
+Set `CORS_ALLOWED_ORIGINS` to the exact frontend origin, including `https://` and without a path.
+
+To test locally, start the backend and frontend, open the Contact section, and submit a valid name, email, and message. HTTP 200 means Gmail accepted the message for `CONTACT_RECIPIENT`; reply from that inbox to confirm the visitor address is Reply-To. Invalid fields return HTTP 400. A missing or non-App-Password configuration returns HTTP 503 and does not claim the message was sent.
 
 ---
 

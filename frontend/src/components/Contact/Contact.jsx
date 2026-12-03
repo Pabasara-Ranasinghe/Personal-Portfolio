@@ -4,6 +4,17 @@ import { BsGithub } from "react-icons/bs";
 import { MdEmail } from 'react-icons/md'
 import './Contact.css'
 
+function resolveApiBaseUrl() {
+  const configured = import.meta.env.VITE_API_BASE_URL
+  if (typeof configured === 'string' && configured.trim()) {
+    return configured.trim().replace(/\/$/, '')
+  }
+  if (import.meta.env.DEV) {
+    return 'http://localhost:8082'
+  }
+  return ''
+}
+
 function Contact() {
   const contactRef = useScrollReveal()
   const [formStatus, setFormStatus] = useState({ type: '', message: '' })
@@ -21,15 +32,27 @@ function Contact() {
       message: formData.get('message').trim(),
     }
 
-    if (payload.name.length < 2 || payload.message.length < 10) {
-      setFormStatus({ type: 'error', message: 'Please enter a name (at least 2 characters) and a message (at least 10 characters).' })
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)
+    if (payload.name.length < 2 || payload.name.length > 100 || !emailOk || payload.message.length < 10 || payload.message.length > 5000) {
+      setFormStatus({
+        type: 'error',
+        message: 'Please enter a name (2–100 characters), a valid email address, and a message (10–5000 characters).',
+      })
+      return
+    }
+
+    const apiBaseUrl = resolveApiBaseUrl()
+    if (!apiBaseUrl) {
+      setFormStatus({
+        type: 'error',
+        message: 'The contact service is not available right now. Please email rpabasara216@gmail.com directly.',
+      })
       return
     }
 
     setIsSubmitting(true)
     setFormStatus({ type: 'loading', message: 'Sending your message…' })
     try {
-      const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8082').replace(/\/$/, '')
       const response = await fetch(`${apiBaseUrl}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
