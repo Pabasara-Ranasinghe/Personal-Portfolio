@@ -303,6 +303,21 @@
   margin-top: 5px;
 }
 
+.contact-form .btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.form-status {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-status--loading { color: var(--text-secondary); }
+.form-status--success { color: #16834a; }
+.form-status--error { color: #c0394b; }
+
 /* =========================
    TABLET
 ========================= */
