@@ -1,6 +1,6 @@
 import useScrollReveal from '../../hooks/useScrollReveal'
-import aithonCertificate from './aithon.pdf'
-import pixelPeakCertificate from './pixel-peak.pdf'
+import aithonCertificate from './AIthon.pdf'
+import pixelPeakCertificate from './Pixel-Peak.pdf'
 import './Achievements.css'
 
 function Achievements() {
