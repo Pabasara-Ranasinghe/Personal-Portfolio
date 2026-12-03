@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import useScrollReveal from '../../hooks/useScrollReveal'
 import { BsGithub } from "react-icons/bs";
 import { MdEmail } from 'react-icons/md'
@@ -5,6 +6,54 @@ import './Contact.css'
 
 function Contact() {
   const contactRef = useScrollReveal()
+  const [formStatus, setFormStatus] = useState({ type: '', message: '' })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    if (isSubmitting) return
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const payload = {
+      name: formData.get('name').trim(),
+      email: formData.get('email').trim(),
+      message: formData.get('message').trim(),
+    }
+
+    if (payload.name.length < 2 || payload.message.length < 10) {
+      setFormStatus({ type: 'error', message: 'Please enter a name (at least 2 characters) and a message (at least 10 characters).' })
+      return
+    }
+
+    setIsSubmitting(true)
+    setFormStatus({ type: 'loading', message: 'Sending your message…' })
+    try {
+      const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8082').replace(/\/$/, '')
+      const response = await fetch(`${apiBaseUrl}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        throw new Error(result.message || (response.status === 400
+          ? 'Please check your details and try again.'
+          : 'Your message could not be sent. Please try again later.'))
+      }
+      form.reset()
+      setFormStatus({ type: 'success', message: result.message || 'Your message has been sent successfully.' })
+    } catch (error) {
+      setFormStatus({
+        type: 'error',
+        message: error instanceof TypeError
+          ? 'Could not reach the email service. Please try again later.'
+          : error.message,
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   return (
     <section
@@ -83,7 +132,7 @@ function Contact() {
           </div>
 
           {/* Contact Form */}
-          <form className="contact-form">
+          <form className="contact-form" onSubmit={handleSubmit}>
 
             <div className="form-group">
               <label htmlFor="name">Your Name</label>
@@ -93,6 +142,11 @@ function Contact() {
                 id="name"
                 name="name"
                 placeholder="Enter your name"
+                autoComplete="name"
+                minLength="2"
+                maxLength="100"
+                required
+                disabled={isSubmitting}
               />
             </div>
 
@@ -104,6 +158,10 @@ function Contact() {
                 id="email"
                 name="email"
                 placeholder="Enter your email"
+                autoComplete="email"
+                maxLength="254"
+                required
+                disabled={isSubmitting}
               />
             </div>
 
@@ -115,15 +173,26 @@ function Contact() {
                 name="message"
                 rows="6"
                 placeholder="Tell me about your project or idea..."
+                minLength="10"
+                maxLength="5000"
+                required
+                disabled={isSubmitting}
               ></textarea>
             </div>
 
             <button
               type="submit"
               className="btn btn-primary"
+              disabled={isSubmitting}
             >
-              Send Message
+              {isSubmitting ? 'Sending…' : 'Send Message'}
             </button>
+
+            {formStatus.message && (
+              <p className={`form-status form-status--${formStatus.type}`} role="status" aria-live="polite">
+                {formStatus.message}
+              </p>
+            )}
 
           </form>
 
