@@ -59,13 +59,8 @@ function Achievements() {
               </p>
 
               <p>
-                Competed in CryptX 2.0 – Round 1 as part of Team
-                ByteHunters, securing 8th place among 64 teams
-                in Pool 1. The competition provided an opportunity
-                to strengthen technical problem-solving skills,
-                teamwork, and cybersecurity knowledge.
+                Team Byte Hunters secured 8th place in Pool 1 at CryptX 2.0, competing among 64 teams. The competition provided an opportunity to strengthen technical skills, teamwork, and problem-solving through challenging cybersecurity tasks. It was a valuable experience that enhanced practical knowledge and encouraged collaborative thinking.
               </p>
-
             </div>
 
             <div className="achievement-footer">
