@@ -4,11 +4,15 @@ import artificialIntelligence from './Introduction to Artificial Intelligence (U
 import generativeAIStudio from './Introduction to Generative AI Studio (Upskill).png'
 import pythonForBeginners from './Python-For-Beginners.png'
 import cyberSecurity from './Introduction-to-Cyber-Security.png'
+import ml from './Machine-Learning-Using-Python.png'
+import aws from './Fundamentals-of-DevOps-On-AWS.png'
 
 import artificialIntelligencePDF from './Introduction to Artificial Intelligence (Upskill).pdf'
 import generativeAIStudioPDF from './Introduction to Generative AI Studio (Upskill).pdf'
 import pythonForBeginnersPDF from './Python-For-Beginners.pdf'
 import cyberSecurityPDF from './Introduction-to-Cyber-Security.pdf'
+import mlPDF from './Machine-Learning-Using-Python.pdf'
+import awsPDF from './Fundamentals-of-DevOps-On-AWS.pdf'
 
 import useScrollReveal from '../../hooks/useScrollReveal'
 
@@ -42,6 +46,20 @@ function Certificates() {
       issuer: 'Upskill',
       image: cyberSecurity,
       pdf: cyberSecurityPDF,
+    },
+    {
+      id: 6,
+      title: 'Fundamentals of DevOps On AWS',
+      issuer: 'Upskill',
+      image: aws,
+      pdf: awsPDF,
+    },
+    {
+      id: 5,
+      title: 'Machine Learning Using Python',
+      issuer: 'Upskill',
+      image: ml,
+      pdf: mlPDF,
     }
   ]
 
