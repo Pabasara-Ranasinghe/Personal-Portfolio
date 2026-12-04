@@ -1,5 +1,5 @@
-
 import { useState, useEffect } from 'react'
+import { Moon, Sun } from 'lucide-react'
 import './ThemeToggle.css'
 
 function ThemeToggle() {
@@ -24,9 +24,17 @@ function ThemeToggle() {
       onClick={toggleTheme}
       aria-label="Toggle theme"
     >
-      {isDark ? '☀' : '☾'}
+      {isDark ? (
+        <Sun size={20} strokeWidth={2} />
+      ) : (
+        <Moon size={20} strokeWidth={2} />
+      )}
     </button>
   )
 }
 
 export default ThemeToggle
+
+
+
+
