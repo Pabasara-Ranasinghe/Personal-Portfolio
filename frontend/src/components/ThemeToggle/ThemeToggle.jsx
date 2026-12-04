@@ -15,8 +15,13 @@ function ThemeToggle() {
   }, [isDark])
 
   const toggleTheme = () => {
-    setIsDark((prev) => !prev)
-  }
+  setIsDark((prev) => !prev)
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  })
+}
 
   return (
     <button

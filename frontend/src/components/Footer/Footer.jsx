@@ -63,7 +63,7 @@ function Footer() {
           </p>
 
           <p className="footer-made">
-            Built with React & Spring Boot
+            Thank you for visiting! 🤍
           </p>
 
         </div>
