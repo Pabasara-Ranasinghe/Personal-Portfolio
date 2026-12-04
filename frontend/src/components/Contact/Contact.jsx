@@ -2,6 +2,7 @@ import { useState } from 'react'
 import useScrollReveal from '../../hooks/useScrollReveal'
 import { BsGithub } from "react-icons/bs";
 import { MdEmail } from 'react-icons/md'
+
 import './Contact.css'
 
 function resolveApiBaseUrl() {
