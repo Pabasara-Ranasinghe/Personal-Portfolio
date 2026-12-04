@@ -1,7 +1,13 @@
+
 import useScrollReveal from '../../hooks/useScrollReveal'
 import aithonCertificate from './AIthon.pdf'
 import pixelPeakCertificate from './Pixel-Peak.pdf'
 import './Achievements.css'
+
+const cryptXLinkedIn = 'https://lnkd.in/p/gn8RyTG6'
+const aithonLinkedIn = 'https://lnkd.in/p/gduqkx_X'
+const pixelPeakLinkedIn = 'https://lnkd.in/p/gRD9mAVs'
+const rootXLinkedIn = 'YOUR_ROOTX_LINKEDIN_URL'
 
 function Achievements() {
   const achievementsRef = useScrollReveal()
@@ -62,6 +68,16 @@ function Achievements() {
 
             </div>
 
+            <div className="achievement-footer">
+              <a
+                href={cryptXLinkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="achievement-linkedin"
+              >
+                View on LinkedIn ↗
+              </a>
+            </div>
 
           </div>
 
@@ -111,6 +127,15 @@ function Achievements() {
                 View Certificate ↗
               </a>
 
+              <a
+                href={aithonLinkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="achievement-linkedin"
+              >
+                View on LinkedIn ↗
+              </a>
+
             </div>
 
           </div>
@@ -156,6 +181,15 @@ function Achievements() {
                 View Certificate ↗
               </a>
 
+              <a
+                href={pixelPeakLinkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="achievement-linkedin"
+              >
+                View on LinkedIn ↗
+              </a>
+
             </div>
 
           </div>
@@ -193,8 +227,6 @@ function Achievements() {
 
             <div className="achievement-footer">
 
-            
-
               <a
                 href="YOUR_ROOTX_CERTIFICATE_LINK"
                 target="_blank"
@@ -202,6 +234,15 @@ function Achievements() {
                 className="achievement-certificate"
               >
                 View Certificate ↗
+              </a>
+
+              <a
+                href={rootXLinkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="achievement-linkedin"
+              >
+                View on LinkedIn ↗
               </a>
 
             </div>
