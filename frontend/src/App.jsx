@@ -1,5 +1,7 @@
 import './App.css'
 
+import Starfield from './components/Starfield/Starfield'
+
 import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import About from './components/About/About'
@@ -15,6 +17,9 @@ import CustomCursor from "./components/CustomCursor";
 function App() {
   return (
     <>
+
+      <Starfield />
+      
       <Navbar />
 
       <main>
