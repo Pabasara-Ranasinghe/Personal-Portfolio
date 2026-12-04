@@ -13,8 +13,7 @@ function Footer() {
           <div className="footer-brand">
             <h3>Pabasara Ranasinghe<span>.</span></h3>
             <p>
-              Software Engineering student passionate about
-              building meaningful digital experiences.
+              Turning creative ideas into practical software solutions through technology.
             </p>
           </div>
 
