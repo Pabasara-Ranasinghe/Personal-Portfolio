@@ -1,4 +1,5 @@
 import useScrollReveal from '../../hooks/useScrollReveal'
+
 import './About.css'
 
 function About() {
@@ -16,7 +17,7 @@ function About() {
           <p className="section-label">ABOUT ME</p>
 
           <h2>
-            Turning ideas into
+            Turning ideas into interactive
             <span> digital experiences.</span>
           </h2>
         </div>
@@ -34,6 +35,10 @@ function About() {
 
             <p>
               I'm continuously learning new technologies, improving my problem-solving skills, and challenging myself through projects that help me grow as a developer.
+            </p>
+
+            <p>
+              I'm also passionate about exploring new ideas, collaborating with others, and building solutions that make a meaningful difference. My goal is to keep growing as a developer while creating technology that brings value to people's everyday lives.
             </p>
           </div>
 
