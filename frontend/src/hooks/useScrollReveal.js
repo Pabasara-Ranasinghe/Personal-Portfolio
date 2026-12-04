@@ -9,8 +9,6 @@ function useScrollReveal() {
 
     if (!element) return
 
-    // Show the section immediately if IntersectionObserver
-    // is not supported by the browser.
     if (!('IntersectionObserver' in window)) {
       element.classList.add('is-visible')
       return
@@ -20,9 +18,8 @@ function useScrollReveal() {
       ([entry]) => {
         if (entry.isIntersecting) {
           element.classList.add('is-visible')
-
-          // Reveal only once.
-          observer.unobserve(element)
+        } else {
+          element.classList.remove('is-visible')
         }
       },
       {
@@ -33,9 +30,7 @@ function useScrollReveal() {
 
     observer.observe(element)
 
-    return () => {
-      observer.disconnect()
-    }
+    return () => observer.disconnect()
   }, [])
 
   return elementRef
