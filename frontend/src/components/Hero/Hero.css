@@ -556,3 +556,8 @@
   display: block;
 }
 
+
+.hero-subtitle {
+  min-height: 1.5em;
+  line-height: 1.5;
+}
