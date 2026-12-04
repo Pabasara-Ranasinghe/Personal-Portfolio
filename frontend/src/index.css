@@ -108,3 +108,20 @@ button {
   background: none;
   cursor: pointer;
 }
+
+
+/* =========================
+   DARK THEME STARFIELD
+========================= */
+
+/* Create a shared stacking context */
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep the starfield behind the page content */
+.starfield {
+  z-index: -1;
+}
+
