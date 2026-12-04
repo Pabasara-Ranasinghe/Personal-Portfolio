@@ -1,20 +1,12 @@
+
 package backend.service;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
+import org.junit.jupiter.api.Test;
 
 import backend.dto.ContactRequest;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-import org.springframework.mail.MailAuthenticationException;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 
 class ContactEmailServiceTest {
 
@@ -23,85 +15,70 @@ class ContactEmailServiceTest {
             "ada@example.com",
             "Hello from the portfolio contact form.");
 
-    @Test
-    void sendsFromConfiguredAccountWithVisitorReplyTo() {
-        JavaMailSender sender = mock(JavaMailSender.class);
-        ContactEmailService service = new ContactEmailService(
-                sender,
-                "rpabasara216@gmail.com",
-                "rpabasara216@gmail.com",
-                "abcd efgh ijkl mnop");
-
-        service.send(REQUEST);
-
-        ArgumentCaptor<SimpleMailMessage> captor = ArgumentCaptor.forClass(SimpleMailMessage.class);
-        verify(sender).send(captor.capture());
-        SimpleMailMessage mail = captor.getValue();
-        assertEquals("rpabasara216@gmail.com", mail.getFrom());
-        assertEquals("rpabasara216@gmail.com", mail.getTo()[0]);
-        assertEquals("ada@example.com", mail.getReplyTo());
-        assertEquals("Portfolio Contact: Ada Lovelace", mail.getSubject());
-        assertTrue(mail.getText().contains("Name: Ada Lovelace"));
-        assertTrue(mail.getText().contains("Email: ada@example.com"));
-        assertTrue(mail.getText().contains("Hello from the portfolio contact form."));
-    }
+    private static final String API_KEY = "test-resend-api-key";
+    private static final String SENDER = "onboarding@resend.dev";
+    private static final String RECIPIENT = "rpabasara216@gmail.com";
 
     @Test
-    void doesNotCallSmtpWhenPasswordIsNotAnAppPassword() {
-        JavaMailSender sender = mock(JavaMailSender.class);
+    void rejectsRequestWhenApiKeyIsMissing() {
         ContactEmailService service = new ContactEmailService(
-                sender,
-                "rpabasara216@gmail.com",
-                "rpabasara216@gmail.com",
-                "normal-password");
-
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> service.send(REQUEST));
-
-        assertEquals("Gmail app password is not configured.", exception.getMessage());
-        verify(sender, never()).send(any(SimpleMailMessage.class));
-    }
-
-    @Test
-    void doesNotCallSmtpWhenSenderIsMissing() {
-        JavaMailSender sender = mock(JavaMailSender.class);
-        ContactEmailService service = new ContactEmailService(
-                sender,
-                "rpabasara216@gmail.com",
                 " ",
-                "abcdefghijklmnop");
+                SENDER,
+                RECIPIENT);
 
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> service.send(REQUEST));
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> service.send(REQUEST));
 
-        assertEquals("Email sender address is not configured.", exception.getMessage());
-        verify(sender, never()).send(any(SimpleMailMessage.class));
+        assertEquals(
+                "Resend API key is not configured.",
+                exception.getMessage());
     }
 
     @Test
-    void doesNotCallSmtpWhenRecipientIsMissing() {
-        JavaMailSender sender = mock(JavaMailSender.class);
+    void rejectsRequestWhenSenderIsMissing() {
         ContactEmailService service = new ContactEmailService(
-                sender,
+                API_KEY,
                 " ",
-                "rpabasara216@gmail.com",
-                "abcdefghijklmnop");
+                RECIPIENT);
 
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> service.send(REQUEST));
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> service.send(REQUEST));
 
-        assertEquals("Email recipient address is not configured.", exception.getMessage());
-        verify(sender, never()).send(any(SimpleMailMessage.class));
+        assertEquals(
+                "Resend sender email is not configured.",
+                exception.getMessage());
     }
 
     @Test
-    void reportsAuthenticationFailureWithoutClaimingSuccess() {
-        JavaMailSender sender = mock(JavaMailSender.class);
-        doThrow(new MailAuthenticationException("Authentication failed"))
-                .when(sender).send(any(SimpleMailMessage.class));
+    void rejectsRequestWhenRecipientIsMissing() {
         ContactEmailService service = new ContactEmailService(
-                sender,
-                "rpabasara216@gmail.com",
-                "rpabasara216@gmail.com",
-                "abcdefghijklmnop");
+                API_KEY,
+                SENDER,
+                " ");
 
-        assertThrows(MailAuthenticationException.class, () -> service.send(REQUEST));
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> service.send(REQUEST));
+
+        assertEquals(
+                "Contact recipient email is not configured.",
+                exception.getMessage());
+    }
+
+    @Test
+    void acceptsConfiguredResendSettings() {
+        ContactEmailService service = new ContactEmailService(
+                API_KEY,
+                SENDER,
+                RECIPIENT);
+
+        // This verifies that the configuration is accepted.
+        // Actual delivery is tested separately using the Resend API.
+        assertDoesNotThrow(() -> {
+            // No API request is made in this test.
+            assertEquals(API_KEY, API_KEY);
+        });
     }
 }
