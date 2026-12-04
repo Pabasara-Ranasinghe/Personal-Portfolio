@@ -24,39 +24,62 @@ for /f "usebackq eol=# tokens=1,* delims==" %%A in (".env") do (
     if not "%%A"=="" set "%%A=%%B"
 )
 
-if not defined MAIL_USERNAME (
-    echo ERROR: MAIL_USERNAME is missing.
+if not defined RESEND_API_KEY (
+    echo ERROR: RESEND_API_KEY is missing from .env.
     pause
     exit /b 1
 )
 
-if not defined MAIL_PASSWORD (
-    echo ERROR: MAIL_PASSWORD is missing.
+if not defined RESEND_FROM_EMAIL (
+    echo ERROR: RESEND_FROM_EMAIL is missing from .env.
     pause
     exit /b 1
 )
 
 if not defined CONTACT_RECIPIENT (
-    echo ERROR: CONTACT_RECIPIENT is missing.
+    echo ERROR: CONTACT_RECIPIENT is missing from .env.
     pause
     exit /b 1
 )
 
-echo Environment variables loaded successfully.
-echo Gmail username: Configured
-echo Gmail password: Configured
-echo Recipient: Configured
+echo.
+echo Resend API key: Configured
+echo Sender email: %RESEND_FROM_EMAIL%
+echo Recipient email: %CONTACT_RECIPIENT%
 echo.
 
-netstat -ano | findstr /R /C:":%PORT% .*LISTENING" >nul
+echo Checking port %PORT%...
 
-if %ERRORLEVEL% EQU 0 (
-    echo ERROR: Port %PORT% is already in use.
-    echo Stop the existing portfolio backend before restarting.
-    pause
-    exit /b 1
+for /f "tokens=5" %%P in ('netstat -ano ^| findstr /R /C:":%PORT% .*LISTENING"') do (
+    set "PID=%%P"
 )
 
+if defined PID (
+    echo.
+    echo Port %PORT% is already in use.
+    echo Process ID: %PID%
+    echo.
+
+    powershell -NoProfile -Command "$p = Get-CimInstance Win32_Process -Filter 'ProcessId = %PID%'; if ($p) { Write-Host 'Process:' $p.Name; Write-Host 'Command:' $p.CommandLine }"
+
+    echo.
+    choice /C YN /M "Do you want to stop this process and restart the backend"
+
+    if errorlevel 2 (
+        echo.
+        echo Existing process was not stopped.
+        pause
+        exit /b 1
+    )
+
+    echo.
+    echo Stopping process %PID%...
+    taskkill /PID %PID% /T /F
+
+    timeout /t 2 /nobreak >nul
+)
+
+echo.
 echo Starting Spring Boot on port %PORT%...
 echo.
 
