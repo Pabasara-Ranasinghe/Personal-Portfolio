@@ -1,24 +1,25 @@
+
 package backend.controller;
 
+import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import org.springframework.web.client.RestClientException;
 
 import backend.dto.ContactRequest;
 import backend.service.ContactEmailService;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.http.MediaType;
-import org.springframework.mail.MailAuthenticationException;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -39,8 +40,11 @@ class ContactControllerTest {
                                 {"name":"Ada Lovelace","email":"ada@example.com","message":"Hello from the portfolio contact form."}
                                 """))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.message").value("Your message has been sent successfully."))
-                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5176"));
+                .andExpect(jsonPath("$.message")
+                        .value("Your message has been sent successfully."))
+                .andExpect(header().string(
+                        "Access-Control-Allow-Origin",
+                        "http://localhost:5176"));
 
         verify(emailService).send(any(ContactRequest.class));
     }
@@ -57,8 +61,8 @@ class ContactControllerTest {
     }
 
     @Test
-    void returnsBadGatewayWhenSmtpAuthenticationFails() throws Exception {
-        doThrow(new MailAuthenticationException("Authentication failed"))
+    void returnsBadGatewayWhenResendRequestFails() throws Exception {
+        doThrow(new RestClientException("Resend API request failed"))
                 .when(emailService).send(any(ContactRequest.class));
 
         mockMvc.perform(post("/api/contact")
@@ -72,8 +76,8 @@ class ContactControllerTest {
     }
 
     @Test
-    void returnsServiceUnavailableWhenMailIsNotConfigured() throws Exception {
-        doThrow(new IllegalStateException("Gmail app password is not configured."))
+    void returnsServiceUnavailableWhenResendIsNotConfigured() throws Exception {
+        doThrow(new IllegalStateException("Resend API key is not configured."))
                 .when(emailService).send(any(ContactRequest.class));
 
         mockMvc.perform(post("/api/contact")
@@ -82,7 +86,8 @@ class ContactControllerTest {
                                 {"name":"Ada Lovelace","email":"ada@example.com","message":"Hello from the portfolio contact form."}
                                 """))
                 .andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.message").value("Email service is not configured."));
+                .andExpect(jsonPath("$.message")
+                        .value("Email service is not configured."));
     }
 
     @Test
@@ -95,6 +100,8 @@ class ContactControllerTest {
                 .andExpect(header().string(
                         "Access-Control-Allow-Origin",
                         "https://personal-portfolio-nine-murex-24.vercel.app"))
-                .andExpect(header().string("Access-Control-Allow-Methods", org.hamcrest.Matchers.containsString("POST")));
+                .andExpect(header().string(
+                        "Access-Control-Allow-Methods",
+                        org.hamcrest.Matchers.containsString("POST")));
     }
 }
