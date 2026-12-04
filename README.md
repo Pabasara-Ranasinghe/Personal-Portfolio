@@ -104,7 +104,7 @@ Quick access to my:
 ## 🌐 Live Website
 
 <p align="center">
-  <a href="https://personal-portfolio-nine-murex-24.vercel.app/">
+  <a href="https://pabasara-ranasinghe.vercel.app">
     <img src="https://img.shields.io/badge/Visit%20My%20Portfolio-E83C91?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit My Portfolio">
   </a>
 </p>
@@ -183,7 +183,7 @@ The frontend is deployed using **Vercel** and connected to the GitHub repository
 Changes pushed to the connected Git repository can trigger new deployments automatically through Vercel's Git integration.
 
 **Live:**
-https://personal-portfolio-nine-murex-24.vercel.app/
+https://pabasara-ranasinghe.vercel.app
 
 ---
 

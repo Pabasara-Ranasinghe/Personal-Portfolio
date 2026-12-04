@@ -93,13 +93,13 @@ class ContactControllerTest {
     @Test
     void allowsProductionFrontendPreflight() throws Exception {
         mockMvc.perform(options("/api/contact")
-                        .header("Origin", "https://personal-portfolio-nine-murex-24.vercel.app")
+                        .header("Origin", "https://pabasara-ranasinghe.vercel.app")
                         .header("Access-Control-Request-Method", "POST")
                         .header("Access-Control-Request-Headers", "content-type"))
                 .andExpect(status().isOk())
                 .andExpect(header().string(
                         "Access-Control-Allow-Origin",
-                        "https://personal-portfolio-nine-murex-24.vercel.app"))
+                        "https://pabasara-ranasinghe.vercel.app"))
                 .andExpect(header().string(
                         "Access-Control-Allow-Methods",
                         org.hamcrest.Matchers.containsString("POST")));
