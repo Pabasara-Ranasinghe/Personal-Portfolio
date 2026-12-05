@@ -14,11 +14,15 @@ import Contact from './components/Contact/Contact'
 import Footer from "./components/Footer/Footer";
 import CustomCursor from "./components/CustomCursor";
 
+import Snowfall from './components/Snowfall/Snowfall'
+
 function App() {
   return (
     <>
 
       <Starfield />
+      
+      <Snowfall />
       
       <Navbar />
 

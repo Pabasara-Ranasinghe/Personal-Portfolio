@@ -170,6 +170,32 @@
   text-align: right;
 }
 
+
+/* ================================
+   CHRISTMAS GREETING
+================================ */
+
+.footer-christmas {
+  margin-top: 35px;
+  text-align: center;
+}
+
+.footer-christmas p {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+[data-theme='dark'] .footer-christmas p {
+  color: #24151C;
+}
+
+
 /* ================================
    DARK THEME
 ================================ */

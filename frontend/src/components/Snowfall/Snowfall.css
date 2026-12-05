@@ -1,0 +1,48 @@
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 1001;
+}
+
+.snowflake {
+  position: absolute;
+  top: -25px;
+
+  color: #f4a9ca;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+
+  user-select: none;
+
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+[data-theme='dark'] .snowflake {
+  color: #ffffff;
+  text-shadow: 0 0 7px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -25px, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(35px, 105vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+}
