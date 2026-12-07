@@ -3,7 +3,7 @@
 
 <p align="center"> A modern, responsive personal portfolio showcasing my software engineering journey, technical skills, projects, education, and experience. </p>
 
-<p align="center"> <a href="https://personal-portfolio-nine-murex-24.vercel.app/"> <strong>🌐 View Live Portfolio</strong> </a> </p>
+<p align="center"> <a href="https://pabasara-ranasinghe.vercel.app/"> <strong>🌐 View Live Portfolio</strong> </a> </p>
 
 ---
 
