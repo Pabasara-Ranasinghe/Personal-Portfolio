@@ -1,0 +1,114 @@
+
+.new-year-fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1001;
+}
+
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(var(--firework-size));
+  animation: firework-burst 3.5s ease-out infinite;
+}
+
+.firework::before {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  left: -52px;
+  top: -52px;
+  border-radius: 50%;
+
+  background: repeating-conic-gradient(
+    from 0deg,
+    #e83c91 0deg 3deg,
+    transparent 3deg 15deg,
+    #ffd166 15deg 18deg,
+    transparent 18deg 30deg,
+    #ffffff 30deg 33deg,
+    transparent 33deg 45deg
+  );
+
+  mask-image: radial-gradient(
+    circle,
+    transparent 0%,
+    black 10%,
+    black 45%,
+    transparent 65%
+  );
+}
+
+.firework:nth-child(3n + 1)::before {
+  background: repeating-conic-gradient(
+    from 10deg,
+    #e83c91 0deg 3deg,
+    transparent 3deg 15deg,
+    #ffffff 15deg 18deg,
+    transparent 18deg 30deg
+  );
+}
+
+.firework:nth-child(3n + 2)::before {
+  background: repeating-conic-gradient(
+    from 5deg,
+    #ffd166 0deg 3deg,
+    transparent 3deg 15deg,
+    #ffffff 15deg 18deg,
+    transparent 18deg 30deg
+  );
+}
+
+[data-theme="dark"] .firework {
+  filter: brightness(1.3);
+}
+
+@keyframes firework-burst {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+
+  45% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+
+  70% {
+    opacity: 0.5;
+    transform: scale(1.3);
+  }
+
+  85% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@media (max-width: 600px) {
+  .firework::before {
+    width: 75px;
+    height: 75px;
+    left: -35px;
+    top: -35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-year-fireworks {
+    display: none;
+  }
+}
