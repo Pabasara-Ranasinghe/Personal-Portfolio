@@ -15,6 +15,7 @@ import Footer from "./components/Footer/Footer";
 import CustomCursor from "./components/CustomCursor";
 
 import Snowfall from './components/Snowfall/Snowfall'
+import NewYearFireworks from "./components/NewYearFireworks/NewYearFireworks";
 
 function App() {
   return (
@@ -23,7 +24,9 @@ function App() {
       <Starfield />
       
       <Snowfall />
-      
+
+      {/* <NewYearFireworks /> */}
+
       <Navbar />
 
       <main>
