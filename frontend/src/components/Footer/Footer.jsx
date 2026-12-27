@@ -55,9 +55,12 @@ function Footer() {
 
         </div>
 
-        <div className="footer-christmas">
-          <p>Wishing you a Merry Christmas! 🎅🏻🤍</p>
-        </div>
+        {/*
+        CHRISTMAS MESSAGE
+          <div className="footer-christmas">
+            <p>Wishing you a Merry Christmas! 🎅🏻🤍</p>
+          </div>
+        */}
 
         <div className="footer-bottom">
 
