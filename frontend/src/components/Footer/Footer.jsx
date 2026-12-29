@@ -55,13 +55,15 @@ function Footer() {
 
         </div>
 
+
         {/*
-        CHRISTMAS MESSAGE
+        NEW YEAR MESSAGE
           <div className="footer-christmas">
             <p>Happy New Year 2027!🎉</p>
             <p>Wishing you all a wonderful year ahead!</p>
           </div>
         */}
+
 
         {/*
         CHRISTMAS MESSAGE
