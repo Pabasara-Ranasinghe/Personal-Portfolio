@@ -1,8 +1,43 @@
+
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import { MdEmail } from 'react-icons/md'
 import './Footer.css'
 
+function getFooterMessage() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Colombo',
+    month: 'numeric',
+    day: 'numeric',
+    year: 'numeric'
+  }).formatToParts(new Date())
+
+  const month = Number(parts.find(p => p.type === 'month').value)
+  const day = Number(parts.find(p => p.type === 'day').value)
+  const year = Number(parts.find(p => p.type === 'year').value)
+
+  if (month === 12 && day === 25) {
+    return {
+      first: 'Wishing you a Merry Christmas! 🎅🏻🤍',
+      second: ''
+    }
+  }
+
+  if (month === 1 && day === 1) {
+    return {
+      first: `Happy New Year ${year}! 🎉`,
+      second: 'Wishing you all a wonderful year ahead!'
+    }
+  }
+
+  return {
+    first: '',
+    second: ''
+  }
+}
+
 function Footer() {
+  const message = getFooterMessage()
+
   return (
     <footer className="footer">
 
@@ -55,22 +90,17 @@ function Footer() {
 
         </div>
 
+        {/* SEASONAL GREETING */}
 
-        {/*
-        NEW YEAR MESSAGE
+        {(message.first || message.second) && (
           <div className="footer-christmas">
-            <p>Happy New Year 2027!🎉</p>
-            <p>Wishing you all a wonderful year ahead!</p>
-          </div>
-        */}
+            <p>{message.first}</p>
 
-
-        {/*
-        CHRISTMAS MESSAGE
-          <div className="footer-christmas">
-            <p>Wishing you a Merry Christmas! 🎅🏻🤍</p>
+            {message.second && <p>{message.second}</p>}
           </div>
-        */}
+        )}
+
+        {/* FOOTER BOTTOM */}
 
         <div className="footer-bottom">
 
