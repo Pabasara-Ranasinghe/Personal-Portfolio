@@ -2,12 +2,13 @@
 import useScrollReveal from '../../hooks/useScrollReveal'
 import aithonCertificate from './AIthon.pdf'
 import pixelPeakCertificate from './Pixel-Peak.pdf'
+import RootXCertificate from './RootX.pdf'
 import './Achievements.css'
 
 const cryptXLinkedIn = 'https://lnkd.in/p/gn8RyTG6'
 const aithonLinkedIn = 'https://lnkd.in/p/gduqkx_X'
 const pixelPeakLinkedIn = 'https://lnkd.in/p/gRD9mAVs'
-const rootXLinkedIn = 'YOUR_ROOTX_LINKEDIN_URL'
+const rootXLinkedIn = 'https://lnkd.in/p/gxqYyX5F'
 
 function Achievements() {
   const achievementsRef = useScrollReveal()
@@ -223,7 +224,7 @@ function Achievements() {
             <div className="achievement-footer">
 
               <a
-                href="YOUR_ROOTX_CERTIFICATE_LINK"
+                href={RootXCertificate}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="achievement-certificate"
